@@ -2,8 +2,9 @@
 
 #show: project.with(
   title: "typptx",
-  description: "A command-line tool that converts Typst to PowerPoint with editable text, lists, tables, equations, and vector shapes.",
+  description: "A command-line tool that converts between Typst and PowerPoint while keeping content editable.",
   date: "2026-10-02",
+  updated: "2026-12-04",
   start_date: "2026-10-02",
   section: "projects",
   toc: false,
@@ -16,9 +17,9 @@
 
 #img("/images/projects/typptx/logo.svg", alt: "Typptx")
 
-Typptx is a command-line tool that converts Typst to PowerPoint with editable text, lists, tables, equations, and vector shapes.
+Typptx converts Typst documents to editable PowerPoint presentations and imports PowerPoint slides as Touying or plain Typst source.
 
-Typptx has the following features:
+== Typst to PowerPoint
 
 - Editable text, lists, and tables
 - Native click animations for Touying and Polylux overlays
@@ -27,6 +28,13 @@ Typptx has the following features:
 - SVG and PDF images with vector graphics preserved
 - Hyperlinks and speaker notes
 - Font embedding with support for variable fonts
+- Shared slide masters for repeated backgrounds and decorations
+
+== PowerPoint to Typst
+
+By default, Typptx generates a Touying 0.8.0 presentation with a reusable theme in `theme/`. Edit `theme/typography.typ` to adjust fonts, sizes, and spacing. Images and embedded fonts go in `assets/`.
+
+Text reflows by default, while diagrams and ambiguous layouts retain their coordinates. Use `--typst-layout fixed` to keep the original positions throughout.
 
 == Installation
 
@@ -35,12 +43,12 @@ Typptx has the following features:
 Requires Rust 1.93+ and a C++17 compiler (MSVC on Windows). HarfBuzz is bundled in the crate.
 
 ```sh
-cargo install typptx --locked
+cargo install typptx --version 0.2.5 --locked
 ```
 
 === From prebuilt binaries
 
-Download from #link("https://github.com/rice8y/typptx/releases")[Releases] and add the executable to your `PATH`.
+Download a binary from #link("https://github.com/rice8y/typptx/releases/tag/v0.2.5")[Releases (v0.2.5)] and add the executable to your `PATH`.
 
 - macOS: Apple Silicon / Intel
 - Linux: x86_64, glibc 2.35+
@@ -49,7 +57,7 @@ Download from #link("https://github.com/rice8y/typptx/releases")[Releases] and a
 === From source
 
 ```sh
-git clone https://github.com/rice8y/typptx.git
+git clone --branch v0.2.5 https://github.com/rice8y/typptx.git
 cd typptx
 cargo install --path . --locked
 ```
@@ -58,6 +66,8 @@ cargo install --path . --locked
 
 ```sh
 typptx slides.typ -o slides.pptx
+typptx slides.pptx -o imported.typ
+typptx slides.pptx -o imported.typ --compile
 ```
 
 #table(
@@ -65,7 +75,7 @@ typptx slides.typ -o slides.pptx
   inset: 8pt,
   align: (left, left),
 
-  [*Option*], [*Description*],
+  table.header([*Option*], [*Description*]),
 
   [`--math-format office|svg`],
   [Editable Office Math (default) or SVG equations],
@@ -93,13 +103,26 @@ typptx slides.typ -o slides.pptx
 
   [`--allow-image-fallback`],
   [Export only unsupported content as images and report each fallback],
+
+  [`--typst-format touying|plain`],
+  [Import as Touying (default) or package-free Typst],
+
+  [`--typst-layout reflow|fixed`],
+  [Reconstruct the flow layout (default) or preserve source coordinates],
+
+  [`--compile`],
+  [Compile the imported Typst source to PDF using the extracted fonts],
+
+  [`--skip-unsupported`],
+  [Allow the importer to omit unsupported content and report omissions],
 )
 
 See `typptx --help` for all options.
 
 == Limitations
 
-- Layout may differ from Typst; all pages must have the same dimensions.
+- Layout and typography may differ from the source. Reflow can push content beyond slide boundaries.
+- All Typst input pages must have the same dimensions.
 - Centered or complex lists use separate text boxes without automatic renumbering. Complex table cells may also use separate objects.
 - Inline graphics and highlights do not follow text edits.
 - Rotated and simple horizontally reflected tables use editable text and shapes instead of table cells.
