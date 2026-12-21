@@ -52,8 +52,34 @@ include_expired = false
 path = "cv.pdf"
 title = "Eito Yoneyama - Curriculum Vitae"
 template = "cv.typ"
-pages = ["index.typ"]
-sections = ["projects"]
+# Keep index.typ for the CV body. Only listed projects appear in the CV.
+pages = [
+  "index.typ",
+  "projects/aclfolio/index.typ",
+  "projects/auto-jrubby/index.typ",
+  "projects/axodendron/index.typ",
+  "projects/bibmgr/index.typ",
+  "projects/caletz/index.typ",
+  "projects/cetzuron/index.typ",
+  "projects/dtree/index.typ",
+  "projects/escancel/index.typ",
+  "projects/glosside/index.typ",
+  "projects/glotter/index.typ",
+  "projects/jlreq-tcf/index.typ",
+  "projects/minitype-plugin-rubinate/index.typ",
+  "projects/molchemist/index.typ",
+  "projects/molfig/index.typ",
+  "projects/ribon/index.typ",
+  "projects/sdetails/index.typ",
+  "projects/ssj/index.typ",
+  "projects/svg2tex-rs/index.typ",
+  "projects/torch-check/index.typ",
+  "projects/typarium/index.typ",
+  "projects/typixel/index.typ",
+  "projects/typptx/index.typ",
+  "projects/typshade/index.typ",
+  "projects/unidep/index.typ",
+]
 sort_by = "date_desc"
 include_future = true
 
