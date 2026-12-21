@@ -46,6 +46,9 @@ async function build() {
   const repositories = repositoriesFrom(projectLinksFromHtml(html));
   await mkdir("generated", { recursive: true });
   await writeFile("generated/project-repositories.json", JSON.stringify(repositories));
+  const pattern = /<section\b[^>]*\bid="project-language-chart"[^>]*>[\s\S]*?<\/section>/;
+  if (!pattern.test(html)) return;
+
   const responses = [];
   const unavailable = [];
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
@@ -67,8 +70,6 @@ async function build() {
     `<li title="${escape(language)}: ${bytes} bytes"><span class="language-chart-label">${escape(language)}</span><span class="language-chart-track" aria-hidden="true"><span style="width:${percentage}%"></span></span><span class="language-chart-value">${percentage < 0.1 ? "&lt;0.1" : percentage.toFixed(1)}%</span></li>`).join("");
   const note = unavailable.length ? ` Unavailable repositories excluded: ${unavailable.map(escape).join(", ")}.` : "";
   const chart = `<section id="project-language-chart" aria-labelledby="project-language-title"><h2 id="project-language-title" class="section-title">Languages</h2><p class="language-chart-status">${rows.length ? `Share of code bytes across ${responses.length} GitHub repositories.` : "No GitHub language data available."}${note}</p><ol class="language-chart-bars" aria-label="Language share by code bytes">${bars}</ol></section>`;
-  const pattern = /<section\b[^>]*\bid="project-language-chart"[^>]*>[\s\S]*?<\/section>/;
-  if (!pattern.test(html)) throw new Error("Project language chart placeholder not found");
   await writeFile(`${path}.tmp`, html.replace(pattern, () => chart));
   await rename(`${path}.tmp`, path);
   console.log(`Built language chart: ${responses.length} repositories, ${rows.length} languages, ${unavailable.length} unavailable`);

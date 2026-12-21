@@ -109,6 +109,7 @@ print_path = "/print.pdf"
 cv_path = "/cv.pdf"
 num_posts_on_homepage = 3
 num_projects_on_homepage = 3
+show_project_language_chart = false
 interests = [
   "Typesetting System",
   "Scientific Visualization",

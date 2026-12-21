@@ -42,7 +42,7 @@ For Experience, use level-three category headings and wrap entries in `#experien
 
 Vercel uses `scripts/vercel-install.sh` and `vercel.json` to install Typage and fonts, build the site, and publish `dist/`.
 
-Each build fetches GitHub language data for the Projects chart, weighted by code bytes. Set `GITHUB_TOKEN` or `GH_TOKEN` for authenticated API limits. Repositories returning 404 are excluded; other API errors fail the build.
+Set `show_project_language_chart = true` under `[extra]` in `config.toml` to show the Projects language chart. Only then does the build fetch language data from GitHub, weighted by code bytes. Repositories returning 404 are excluded; other API errors fail the build.
 
 Project cards fetch GitHub stars through `/api/github-stars`, cached on Vercel's CDN for five minutes. Set `GITHUB_TOKEN` or `GH_TOKEN` in Vercel's runtime environment to avoid shared unauthenticated limits. Stars stay hidden if the API is unavailable; `typage serve` alone does not run Vercel Functions.
 
