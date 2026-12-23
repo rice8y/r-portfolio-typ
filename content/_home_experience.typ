@@ -20,7 +20,12 @@
   )
 
   #experience(
-    period: "Oct 2026 – Present",
+    period: "Dec 2026 – Present",
+    title: "基礎データサイエンス"
+  )
+
+  #experience(
+    period: "Oct 2026 – Dec 2026",
     title: "基礎プログラミング"
   )
 
