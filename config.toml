@@ -52,34 +52,8 @@ include_expired = false
 path = "cv.pdf"
 title = "Eito Yoneyama - Curriculum Vitae"
 template = "cv.typ"
-# Keep index.typ for the CV body. Only listed projects appear in the CV.
-pages = [
-  "index.typ",
-  "projects/aclfolio/index.typ",
-  "projects/auto-jrubby/index.typ",
-  "projects/axodendron/index.typ",
-  "projects/bibmgr/index.typ",
-  "projects/caletz/index.typ",
-  "projects/cetzuron/index.typ",
-  "projects/dtree/index.typ",
-  "projects/escancel/index.typ",
-  "projects/glosside/index.typ",
-  "projects/glotter/index.typ",
-  "projects/jlreq-tcf/index.typ",
-  "projects/minitype-plugin-rubinate/index.typ",
-  "projects/molchemist/index.typ",
-  "projects/molfig/index.typ",
-  "projects/ribon/index.typ",
-  "projects/sdetails/index.typ",
-  "projects/ssj/index.typ",
-  "projects/svg2tex-rs/index.typ",
-  "projects/torch-check/index.typ",
-  "projects/typarium/index.typ",
-  "projects/typixel/index.typ",
-  "projects/typptx/index.typ",
-  "projects/typshade/index.typ",
-  "projects/unidep/index.typ",
-]
+pages = ["index.typ"]
+sections = ["projects"]
 sort_by = "date_desc"
 include_future = true
 
@@ -107,6 +81,19 @@ email = "yoneyama@ai.cs.ehime-u.ac.jp"
 copyright_year = "2026"
 print_path = "/print.pdf"
 cv_path = "/cv.pdf"
+cv_ignore_projects = [
+  "cjkxspacing",
+  "ipsjdlfolio",
+  "jstagefolio",
+  "llm-jp-4-vl-vllm",
+  "sarashina-vision-vllm",
+  "escancel",
+  "glosside",
+  "sdetails",
+  "ssj",
+  "jlreq-tcf",
+  "aclfolio",
+]
 num_posts_on_homepage = 3
 num_projects_on_homepage = 3
 show_project_language_chart = false

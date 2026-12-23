@@ -32,7 +32,10 @@
     #interests.join(" / ")
   ]
 
-  let projects = pages.filter(entry => entry.section == "projects").sorted(key: entry => entry.start_date).rev()
+  let ignored = site.extra.at("cv_ignore_projects", default: ())
+  let projects = pages
+    .filter(entry => entry.section == "projects" and entry.slug not in ignored)
+    .sorted(key: entry => entry.start_date).rev()
   if projects.len() > 0 [
     #pagebreak()
     == Projects

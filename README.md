@@ -34,7 +34,7 @@ Builds generate HTML, per-page PDFs, `print.pdf`, and `cv.pdf`. Add `--force` fo
 
 Use existing pages as examples. Projects require a manually maintained `start_date: "YYYY-MM-DD"` in addition to their publication date.
 
-To select projects for the CV, edit the `pages` list for `cv.pdf` in `config.toml`. Keep `"index.typ"` and list the projects you want to include, e.g. `"projects/glosside/index.typ"`.
+The CV includes all projects except the slugs listed in `[extra].cv_ignore_projects` in `config.toml` (e.g. `"glosside"`).
 
 For Experience, use level-three category headings and wrap entries in `#experience-group[...]`. Each `experience` requires `period` and `title`; `department` and `description` are optional. Experience, awards, and publications are shared with the CV.
 
